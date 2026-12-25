@@ -10,6 +10,7 @@
   const money = (n) => (Math.round(n) || 0).toLocaleString("en-IN");
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const imgPath = (img) => (img.startsWith("http") ? img : img.includes("/") ? `${IMG}/${img}` : `${IMG}/product/${img}`);
+  window.cartupImg = imgPath; // for god-kit.js
   const thumb = (img, w = 360) => (img ? `${IMRS}?imageUrl=${encodeURIComponent(imgPath(img))}&width=${w}` : "");
   const fmtDate = (d) => { const t = new Date(d + "T00:00:00Z"); return t.toLocaleDateString("en-US", { month: "short", day: "numeric" }); };
 
@@ -58,7 +59,13 @@
     return val;
   };
 
-  const isLow = (x) => { const h = parseHistory(x.i); return h.length > 0 && x.p <= Math.min(...h.map((p) => p.p)); };
+  // A real low: once at least 3% and 1 taka higher. A price that never changed equals its own minimum; that is not a low.
+  const isLow = (x) => {
+    const ps = parseHistory(x.i).map((p) => p.p).filter((p) => p > 0);
+    if (!x.st || ps.length < 2) return false;
+    const lo = Math.min(...ps), hi = Math.max(...ps);
+    return hi >= lo * 1.03 && hi - lo >= 1 && x.p <= lo * 1.005;
+  };
 
   const smartScore = (x) => {
     let s = 0;
