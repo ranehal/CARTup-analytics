@@ -322,7 +322,12 @@ def fetch_home(api):
 
 
 def fetch_flash(api, products, sections, add_product, max_pages=100000):
-    cfg = api.get_json("/product/api/v1/homepage-layouts/get-flash-sale-layouts-config")
+    try:
+        cfg = api.get_json("/product/api/v1/homepage-layouts/get-flash-sale-layouts-config")
+    except error.HTTPError as e:
+        if e.code != 404:   # 404 = no flash sale is running today
+            raise
+        cfg = {}
     for c in cfg.get("data") or []:
         campaign_id = c.get("campaignId")
         if not campaign_id:
