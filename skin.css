@@ -1,0 +1,26 @@
+/* CARTup: a courier's parcel desk. Kraft board, white label stock, teal packing tape, condensed label type. */
+:root{--bg:#d9c3a0;--bg2:#fffdf8;--bg3:#f3ece0;--bg4:#e9dfcd;--line:#2a221540;--line2:#2a221580;--txt:#1d1810;--muted:#5a4f3d;--faint:#6b5f4b;--acc:#007a6c;--acc2:#00574d;--accent:#007a6c;--acc-ink:#fff;--acc-soft:#007a6c1f;--up:#b3261e;--down:#00695c;--warn:#8a5200;--sale:#c4301f;--radius:3px;--radius-md:3px;--radius-sm:2px;--radius-xs:2px;--shadow:0 14px 30px -14px #3b2a0c80;--shadow-sm:0 2px 0 #3b2a0c26;--ring:0 0 0 3px #007a6c66;--font:"Barlow",system-ui,sans-serif}
+body{background:var(--bg) repeating-linear-gradient(90deg,#0000 0 5px,#8a6a3a12 5px 6px)}
+.topbar{background:#fffdf8;border-bottom:3px solid #1d1810;box-shadow:none;backdrop-filter:none}
+.brand-mark{background:#1d1810;color:#fffdf8;border-radius:2px;box-shadow:none}
+.brand-txt h1,.list-head h2,.sec-body h3,.price-now{font-family:"Barlow Condensed",sans-serif;font-weight:800;letter-spacing:-.01em}
+.brand-txt h1{font-size:1.7rem;line-height:1;text-transform:uppercase;color:#1d1810}.brand-txt h1 em{color:var(--acc);-webkit-text-fill-color:currentColor;background:none}
+.chip{background:none;border:0;border-left:1px solid var(--line2);border-radius:0;color:var(--muted)}.chip b{color:var(--txt)}
+.rail,.toolbar{background:#fffdf8;border:1.5px solid #1d1810;border-radius:3px;box-shadow:none}
+.rail-btn{border-radius:2px}.rail-btn.is-active{background:#1d1810;color:#fffdf8;box-shadow:inset 5px 0 0 #00a693}.rail-btn.is-active b,.rail-btn.is-active .ico{color:#fffdf8;background:none}
+.list-head h2{font-size:2.4rem;text-transform:uppercase;line-height:1}
+.count-chip{background:#1d1810;color:#fffdf8;border:0;border-radius:2px}
+/* the card is a shipping label: tape across the top, a tear line above the actions, a barcode foot */
+.card{background:#fffdf8;border:1.5px solid #1d1810;border-radius:3px;box-shadow:var(--shadow-sm);overflow:hidden;transition:transform .18s cubic-bezier(.16,1,.3,1),box-shadow .18s}
+.card::before{content:"";position:absolute;z-index:3;top:0;left:50%;width:74px;height:15px;margin-left:-37px;background:#00a693c9;pointer-events:none}
+.card{position:relative}.thumb{background:#fff;border-bottom:1.5px solid #1d1810}
+.price-now{font-size:2rem;line-height:1;color:var(--txt)}.price-off{color:var(--sale)}
+.card-cat{color:var(--acc2);letter-spacing:.02em}.card-name{color:var(--txt)}
+.card-actions{border-top:1.5px dashed #1d181066;padding-top:10px}
+.card::after{content:"";display:block;height:12px;margin:0 12px 10px;background:repeating-linear-gradient(90deg,#1d1810 0 2px,#0000 2px 4px,#1d1810 4px 5px,#0000 5px 9px,#1d1810 9px 12px,#0000 12px 14px);opacity:.8}
+.primary,.card-actions .primary{background:var(--acc);color:#fff;border-color:var(--acc);background-image:none}
+.badge{border-radius:2px;box-shadow:none}.badge-disc{background:var(--sale);color:#fff}
+.sec-card{border-radius:3px;border:1.5px solid #1d1810}
+@media(hover:hover){.card:hover{transform:translateY(-3px);box-shadow:0 12px 22px -12px #3b2a0cb0}}
+god-kit{--ink:#fffdf8;--ink2:#f3ece0;--ink3:#e9dfcd;--paper:#1d1810;--paper2:#4a4030;--paper3:#6b5f4b;--rule:#c9b896;--taka:#007a6c;--chili:#b3261e;--haldi:#8a5200}
+@media(max-width:640px){.list-head h2{font-size:1.9rem}.price-now{font-size:1.6rem}.toolbar{padding:12px}}

@@ -252,6 +252,20 @@
       ${xlab}`;
   }
 
+  // history.json stores price changes only. One point per day keeps the time axis true, and a price
+  // that last changed before the window still draws its line instead of an empty chart.
+  function dailyPrices(id) {
+    const h = parseHistory(id), out = [];
+    if (!h.length) return out;
+    const day = 864e5, end = Math.floor(NOW / day) * day;
+    let i = 0;
+    for (let t = Math.max(h[0].t, curRange ? end - curRange * day : 0); t <= end; t += day) {
+      while (i + 1 < h.length && h[i + 1].t <= t) i++;
+      out.push({ d: new Date(t).toISOString().slice(0, 10), t, p: h[i].p });
+    }
+    return out;
+  }
+
   function renderHistory() {
     const id = histIds[histIdx];
     const pr = byId.get(Number(id));
@@ -259,7 +273,7 @@
     $("historyName").textContent = pr.n;
     $("historyMeta").textContent = `${pr.t || ""} · ${pr.st ? "in stock" : "out of stock"}`;
     $("historyCurrent").textContent = `৳${money(pr.p)}`;
-    curPoints = parseHistory(id).filter((pt) => curRange === 0 || NOW - pt.t <= curRange * 864e5);
+    curPoints = dailyPrices(id);
     const n = curPoints.length;
     $("historyChart").innerHTML = n >= 2 ? buildChartSVG(curPoints) : "";
     $("historyChart").style.display = n >= 2 ? "block" : "none";
