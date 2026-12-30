@@ -81,6 +81,7 @@
   function compute() {
     const q = state.q.trim().toLowerCase();
     let list = products.filter((x) => {
+      if (window.GodKit && GodKit.hidden(x.img && imgPath(x.img))) return false;
       if (state.sec && !(x.sec && x.sec.includes(state.sec))) return false;
       if (state.t && x.t !== state.t) return false;
       if (state.sc && x.sc !== state.sc) return false;
@@ -309,7 +310,9 @@
     return `<h4>Notable moves</h4>` + ev.slice(0, 6).map((e) => `<div class="hist-event"><span>${fmtDate(e.d1)} → ${fmtDate(e.d2)}</span><b class="${e.ch < 0 ? "down" : "up"}">${e.ch >= 0 ? "+" : ""}${e.ch.toFixed(1)}%</b></div>`).join("");
   }
 
+  document.addEventListener("godkit:pictures", () => { if (products.length) applyFilters(); });
   function openHistory(id) {
+    if (window.GodKit) return GodKit.open(id, filtered.map((x) => x.i));
     histIds = filtered.map((x) => String(x.i));
     histIdx = histIds.indexOf(String(id));
     if (histIdx < 0) { toast("Product not in current view"); return; }
